@@ -28,7 +28,7 @@ function pickGoogleAgent(config) {
 function main(config) {
   config.dns = {
     enable: true,
-    listen: "0.0.0.0:1053",
+    listen: "127.0.0.1:1053",
     ipv6: false,
     "enhanced-mode": "fake-ip",
     "fake-ip-range": "198.18.0.1/16",
@@ -59,11 +59,11 @@ function main(config) {
     adblock: { type: "http", behavior: "classical", format: "text", url: "https://cdn.jsdelivr.net/gh/YRSS-coder/Mihomo-file@main/rules/adblock-mihomo.list", path: "./ruleset/adblock-mihomo.list", interval: 86400 },
   };
   config.rules = [
-    "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
     "DOMAIN-SUFFIX,your-tailnet.ts.net,DIRECT",
     "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
     "DOMAIN,your-subscription-domain.example,DIRECT",
     "DOMAIN-SUFFIX,tailscale.com,DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
     "DOMAIN,safebrowsing.urlsec.qq.com,DIRECT",
     "DOMAIN-SUFFIX,oaistatsig.com,AI区",
     "RULE-SET,awavenue,REJECT",
@@ -680,7 +680,8 @@ function main(config) {
     "IP-CIDR6,fe80::/10,DIRECT,no-resolve",
     "DOMAIN-SUFFIX,cn,DIRECT",
     "DOMAIN-KEYWORD,-cn,DIRECT",
-    "GEOIP,CN,DIRECT,no-resolve",
+    "GEOSITE,cn,DIRECT",
+    "GEOIP,CN,DIRECT",
     "MATCH,Safety"
   ];
   return config;
