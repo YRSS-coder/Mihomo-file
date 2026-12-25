@@ -1,2 +1,38 @@
 # Mihomo-file
-Mihomo / Clash Verge rule sets and configs (audited, pinned)
+
+Mihomo / Clash Verge rule sets, audited and pinned. Upstream updates are
+reviewed before syncing — nothing auto-updates into this repo.
+
+## 广告拦截规则集
+
+`rules/adblock-mihomo.list` — 3126 条广告拦截规则（classical 格式，
+每行不带策略），源自 Loon/Surge 合并规则集，过滤 mihomo 不支持的
+URL-REGEX / USER-AGENT 类型。
+
+在 mihomo / Clash Verge 配置里引用：
+
+```yaml
+rule-providers:
+  adblock:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/YRSS-coder/Mihomo-file/main/rules/adblock-mihomo.list
+    path: ./rules/adblock-mihomo.list
+    interval: 86400
+
+rules:
+  # 例外放行必须排在 RULE-SET 之前
+  - DOMAIN-SUFFIX,oaistatsig.com,DIRECT
+  - DOMAIN,safebrowsing.urlsec.qq.com,DIRECT
+  - RULE-SET,adblock,REJECT
+  - GEOSITE,cn,DIRECT
+  - MATCH,DIRECT
+```
+
+注意：`RULE-SET,adblock,REJECT` 要排在 GEOSITE,cn 和 MATCH 之前；
+oaistatsig（OpenAI 功能开关）与腾讯安全检查的放行规则排在它之前。
+
+## Layout
+
+- `rules/` — rule-provider text files (paths are stable; do not rename)
