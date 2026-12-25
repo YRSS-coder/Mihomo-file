@@ -946,12 +946,6 @@ DOMAIN-SUFFIX,yun.tuia.cn
 DOMAIN-SUFFIX,viglink.com
 DOMAIN-SUFFIX,api.viglink.com
 DOMAIN-SUFFIX,cdn.viglink.com
-DOMAIN,apicdn.viglink.com
-DOMAIN,mc.viglink.com
-DOMAIN,ns2.viglink.com
-DOMAIN,ns3.viglink.com
-DOMAIN,ns4.viglink.com
-DOMAIN,qa.viglink.com
 DOMAIN-SUFFIX,agr.voiceads.cn
 DOMAIN-SUFFIX,ws.voiceads.cn
 DOMAIN-SUFFIX,voiceads.com
@@ -1052,7 +1046,6 @@ DOMAIN-SUFFIX,pgdt.ugdtimg.com
 DOMAIN-SUFFIX,adclick.g.doublecklick.net
 DOMAIN,da.bridgeturbo.com
 DOMAIN,adx-os.bridgeturbo.com
-DOMAIN,adx-bj.anythinktech.com
 DOMAIN-SUFFIX,ad.3839.com
 DOMAIN-SUFFIX,hxsame.hexun.com
 DOMAIN-SUFFIX,itv.hexun.com
@@ -1205,7 +1198,6 @@ DOMAIN,kgmobilestat.kugou.com
 DOMAIN,kgmobilestatbak.kugou.com
 DOMAIN,mobilelog.kugou.com
 DOMAIN,pgdt.gtimg.com
-DOMAIN,adsmind.gdtimg.com
 DOMAIN-KEYWORD,searchrecommend.kugou.com
 DOMAIN-KEYWORD,nbcollectretry.kugou.com
 DOMAIN-KEYWORD,rtmretry.kugou.com
@@ -1302,7 +1294,6 @@ DOMAIN,tosv.boe.byted.org
 DOMAIN,tosv.byted.org
 DOMAIN,extlog.snssdk.com
 DOMAIN,mssdk-bu.bytedance.com
-DOMAIN,toblog.ctobsnssdk.com
 DOMAIN,mssdk.volces.com
 DOMAIN,pangolin.snssdk.com
 DOMAIN,gromore.pangolin-sdk-toutiao.com
@@ -1317,10 +1308,8 @@ DOMAIN,ios.bugly.qq.com
 DOMAIN,ios.video.mpush.qq.com
 DOMAIN,otheve.beacon.qq.com
 DOMAIN,pgdt.gtimg.cn
-DOMAIN,qzs.gdtimg.com
 DOMAIN,qzs.qq.com
 DOMAIN,rmonitor.qq.com
-DOMAIN,sdk.e.qq.com
 DOMAIN,sdkconfig.video.qq.com
 DOMAIN,tmead.y.qq.com
 DOMAIN,tmeadbak.y.qq.com
@@ -1334,38 +1323,12 @@ DOMAIN-SUFFIX,gdt.qq.com
 DOMAIN-SUFFIX,l.qq.com
 DOMAIN-SUFFIX,ugdtimg.com
 IP-CIDR,47.110.187.87/32,no-resolve
-DOMAIN,cnlogs.umeng.com
-DOMAIN,errlog.umeng.com
-DOMAIN,errnewlog.umeng.com
-DOMAIN,ucc.umeng.com
-DOMAIN,ulogs.umeng.com
-DOMAIN,utoken.umeng.com
-DOMAIN,deeplink.umeng.com
-DOMAIN,aspect-upush.umeng.com
-DOMAIN,plbslog.umeng.com
-DOMAIN,log.umtrack.com
-DOMAIN,aaid.umeng.com
-DOMAIN,log.umsns.com
 DOMAIN-SUFFIX,jiguang.cn
 DOMAIN-SUFFIX,jpush.cn
 DOMAIN-SUFFIX,jpush.io
-DOMAIN,sdk.tianmu.mobi
-DOMAIN,tracker.tianmu.mobi
-DOMAIN,sdk.beizi.biz
-DOMAIN,api-htp.beizi.biz
 DOMAIN-SUFFIX,admobile.top
 DOMAIN,gdfp.gifshow.com
-DOMAIN,open.e.kuaishou.com
 DOMAIN-SUFFIX,adukwai.com
-DOMAIN,adx.adtaipo.com
-DOMAIN,adx.kuaiyiad.com
-DOMAIN,adreport.adtianmai.com
-DOMAIN,adxapi.readgps.com
-DOMAIN,t.fanglinad.com
-DOMAIN,trk1.17admob.com
-DOMAIN,nfy.slyxmobi.com
-DOMAIN,api.mobrtb.com
-DOMAIN,ssp.maplehaze.cn
 DOMAIN-SUFFIX,lnk0.com
 DOMAIN-SUFFIX,ehd.baike.com
 DOMAIN-SUFFIX,hdad.baike.com
@@ -1489,7 +1452,6 @@ DOMAIN-SUFFIX,mads.meituan.com
 DOMAIN-SUFFIX,dreport.meituan.net
 DOMAIN-SUFFIX,d.meituan.net
 DOMAIN,adui.tg.meitu.com
-DOMAIN,aaid.uyunad.com
 DOMAIN,ad.seeyouyima.com
 DOMAIN-SUFFIX,api-flow.flyme.cn
 DOMAIN-SUFFIX,bro.flyme.cn
@@ -1520,7 +1482,6 @@ DOMAIN,ggx03.miguvideo.com
 DOMAIN,ggic03.miguvideo.com
 DOMAIN,ggmk.miguvideo.com
 DOMAIN,ggadoffline.miguvideo.com
-DOMAIN,sdkconfig.ad.xiaomi.com
 DOMAIN-KEYWORD,cm-10-134.getui.com
 DOMAIN-KEYWORD,sdk.open.talk.getui.com
 DOMAIN-KEYWORD,cm-10-35.getui.com
@@ -1643,7 +1604,6 @@ DOMAIN-SUFFIX,static.g.pptv.com
 DOMAIN,cdn-new-ad.wtzw.com
 DOMAIN,a-remad.qm989.com
 DOMAIN,mobads-pre-config.cdn.bcebos.com
-DOMAIN,pgdt.ugdtimg.com
 DOMAIN-SUFFIX,g3.iqilu.com
 DOMAIN-SUFFIX,g4.iqilu.com
 DOMAIN-KEYWORD,adm3.autoimg.cn
@@ -1711,9 +1671,6 @@ DOMAIN,stat.y.qq.com
 DOMAIN,tmead.y.qq.com-NO-DROP
 DOMAIN,oth.str.mdt.qq.com
 DOMAIN,h.trace.qq.com
-DOMAIN,p.l.qq.com
-DOMAIN,us.l.qq.com
-DOMAIN,tangram.e.qq.com
 DOMAIN,tmeadbak.y.qq.com-NO-DROP
 DOMAIN-SUFFIX,imtmp.net
 DOMAIN-SUFFIX,rqd.qq.com
@@ -1739,8 +1696,6 @@ DOMAIN,adashxgc.ut.taobao.com
 DOMAIN,analytics-api.smzdm.com
 DOMAIN,baichuan-sdk.alicdn.com
 DOMAIN,dgstatic.jd.com
-DOMAIN,msg.umengcloud.com
-DOMAIN,sec.umeng.com
 DOMAIN,ynuf.aliapp.org
 DOMAIN-SUFFIX,res-ga.smzdm.com
 DOMAIN-SUFFIX,adrs.sdo.com
@@ -2102,7 +2057,6 @@ DOMAIN,ad.yixin.im
 DOMAIN,admusicpic.music.126.net
 DOMAIN,g1.163.com
 DOMAIN,gorgon.youdao.com
-DOMAIN,iad.g.163.com
 DOMAIN,iadmat.nosdn.127.net
 DOMAIN,iadmusicmat.music.126.net
 DOMAIN,iadmusicmatvideo.music.126.net
@@ -2280,7 +2234,6 @@ DOMAIN,ads-img-qc.xhscdn.com
 DOMAIN,ads-video-al.xhscdn.com
 DOMAIN,ads-video-qc.xhscdn.com
 DOMAIN,t-ads.xiaohongshu.com
-AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com))
 DOMAIN-KEYWORD,mpos-pic.helipay.com
 DOMAIN-KEYWORD,XiaoQiang
 DOMAIN-SUFFIX,ad.mi.com
@@ -2525,7 +2478,6 @@ DOMAIN-SUFFIX,adx-core.youku.com
 DOMAIN-SUFFIX,adx-open-service.youku.com
 DOMAIN-SUFFIX,rhdc-acs.youku.com
 DOMAIN,httpdns.alicdn.com
-DOMAIN,adsmind.ugdtimg.com
 DOMAIN,amdc.m.youku.com
 DOMAIN,apiv4-iyes.youku.com
 DOMAIN,yk-ssp.ad.youku.com
@@ -2592,9 +2544,6 @@ DOMAIN-SUFFIX,mhjk.1391.com
 DOMAIN-SUFFIX,sqtpks3.1391.com
 DOMAIN,et.ykccn.com
 DOMAIN,ads.95516.com
-DOMAIN,cm-10-138.getui.com
-DOMAIN,sdk.open.talk.getui.net
-DOMAIN,sdk-conf.getui.com
 DOMAIN,switch.cup.com.cn
 DOMAIN,tysdk.95516.com
 DOMAIN,ads.cup.com.cn
@@ -2828,8 +2777,6 @@ DOMAIN,c.sm.cn
 DOMAIN,content-understand-strategy.sm.cn
 DOMAIN,sdk-log.partner.sm.cn
 DOMAIN,partner.uc.cn
-DOMAIN,cpc-service-square.aiclk.com
-DOMAIN,logrcv.aiclk.com
 DOMAIN,acjs.aliyun.com
 DOMAIN,retcode.alicdn.com
 DOMAIN,arms-retcode.aliyuncs.com
@@ -2845,8 +2792,6 @@ DOMAIN-SUFFIX,toponadss.com
 DOMAIN-SUFFIX,toponad.com
 DOMAIN-SUFFIX,motowoo.com
 DOMAIN,guide2.bianxianmao.com
-DOMAIN,sdk.zhangyuyidong.cn
-DOMAIN,sdklog.zhangyuyidong.cn
 DOMAIN-SUFFIX,adtaipo.com
 DOMAIN-SUFFIX,adx.yixin.im
 DOMAIN-SUFFIX,kuaiyiad.com
@@ -2880,8 +2825,6 @@ DOMAIN,fundingchoicesmessages.google.com
 DOMAIN-SUFFIX,xinduoad.com
 DOMAIN,statis.miwuad.com
 DOMAIN-SUFFIX,sigmob.cn
-DOMAIN,ad.shunchangzhixing.com
-DOMAIN,redirect.shunchangzhixing.com
 DOMAIN,api.touch-moblie.com
 DOMAIN-SUFFIX,api.touch-moblie.com
 DOMAIN,mercury-gateway.ixiaochuan.cn
@@ -2951,7 +2894,6 @@ DOMAIN,dnspod.meituan.httpdns.start.qcloud.com
 IP-CIDR,202.90.108.13/32,no-resolve
 IP-CIDR,202.90.110.46/32,no-resolve
 DOMAIN,httpdns.immomo.com
-DOMAIN,httpdns.yunxinfw.com
 DOMAIN,httpdns.ocloud.oppomobile.com
 DOMAIN,httpdns.push.oppomobile.com
 DOMAIN-SUFFIX,httpdns.pro
@@ -2982,7 +2924,6 @@ DOMAIN,gwpgz.diditaxi.com.cn
 DOMAIN,adtrack.xiaojukeji.com
 DOMAIN,h-adashx.ut.taobao.com
 DOMAIN,ut.taobao.com
-AND,((DOMAIN,api.pinduoduo.com),(PROTOCOL,QUIC))
 DOMAIN,titan.pinduoduo.com
 DOMAIN,xg.pinduoduo.com
 DOMAIN,cdl-1.pddpic.com

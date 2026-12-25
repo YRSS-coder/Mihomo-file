@@ -5,7 +5,7 @@ reviewed before syncing — nothing auto-updates into this repo.
 
 ## 广告拦截规则集
 
-`rules/adblock-mihomo.list` — 2995 条（去重后）广告拦截规则（classical 格式，
+`rules/adblock-mihomo.list` — 2936 条（去重去冗余后）广告拦截规则（classical 格式，
 每行不带策略），源自 Loon/Surge 合并规则集，过滤 mihomo 不支持的
 URL-REGEX / USER-AGENT 类型。
 
