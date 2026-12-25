@@ -44,3 +44,9 @@ oaistatsig（OpenAI 功能开关）与腾讯安全检查的放行规则排在它
 自动装桶（美区/日区/OT区/AI区/Google Agent/Proxy/Safety），含
 DNS fake-ip 防泄漏、TUN strict-route、QUIC 防御、AWAvenue +
 adblock 双广告规则集。tailnet 与订阅域名为占位符，按需替换。
+
+## mihomo 主配置
+
+`config.yaml` — Mac mini mihomo 容器主配置的脱敏快照（密钥/订阅已占位），
+按上游域名分流到不同地区组；改完用 API 热重载、无需重启容器。
+仅作还原参考，勿直接照抄占位符部署。
