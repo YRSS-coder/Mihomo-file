@@ -36,3 +36,11 @@ oaistatsig（OpenAI 功能开关）与腾讯安全检查的放行规则排在它
 ## Layout
 
 - `rules/` — rule-provider text files (paths are stable; do not rename)
+
+## Clash Verge 全局扩展脚本
+
+`clash-verge/clash-verge-YR.js` — 复制全文粘贴到 Clash Verge →
+订阅 → 全局扩展脚本，保存后更新订阅/重启内核即可。按节点名关键词
+自动装桶（美区/日区/OT区/AI区/Google Agent/Proxy/Safety），含
+DNS fake-ip 防泄漏、TUN strict-route、QUIC 防御、AWAvenue +
+adblock 双广告规则集。tailnet 与订阅域名为占位符，按需替换。
