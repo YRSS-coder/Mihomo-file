@@ -1,0 +1,271 @@
+# mihomo 主配置 —— 全栈唯一出口，按「上游域名」分流到不同地区
+# 改完无需重启：用 API 热重载（PUT /configs?force=true），容器保持运行
+
+mixed-port: 7890
+allow-lan: true
+bind-address: "*"
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+profile:
+  store-selected: true
+  store-fake-ip: false
+geo-auto-update: true
+geo-update-interval: 168
+
+# 面板 API（对局域网开放，带密钥）
+external-controller: 0.0.0.0:9090
+secret: <REDACTED>
+
+dns:
+  enable: true
+  ipv6: false
+  # 只负责解析下面 DoH 服务器自身的域名，必须是 IP
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  # 内网/容器域名精确走 Docker 内嵌 DNS，避免混入 nameserver 并发竞速
+  nameserver-policy:
+    "sub-store": 127.0.0.11
+    "mihomo": 127.0.0.11
+    "*.local": 127.0.0.11
+    "host.docker.internal": 127.0.0.11
+  nameserver:                      # 国内解析池，多挂几个防单点
+    - 223.5.5.5                    # 阿里
+    - 119.29.29.29                 # 腾讯
+    - 180.184.1.1                  # 字节
+    - 114.114.114.114              # 114
+  proxy-server-nameserver:         # 机场节点域名（aws-linkN.lxyun.xyz 等）专用，多挂防单点
+    - <URL>
+    - <URL>
+    - 223.5.5.5
+    - 119.29.29.29
+
+# ---------- 节点 ----------
+proxy-providers:
+  # LX：备用机场，来源是 Sub-Store 里的 LX 订阅
+  LX:
+    type: http
+    url: "<URL>"
+    path: ./providers/LX.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: "<URL>"
+      interval: 60
+      timeout: 3000
+      lazy: false
+      expected-status: 204
+    override:
+      udp: true
+  mitce:
+    type: http
+    url: "<URL>"
+    path: ./providers/mitce.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: "<URL>"
+      interval: 60
+      timeout: 3000
+      lazy: false
+      expected-status: 204
+    override:
+      udp: true
+
+proxy-groups:
+  # 美区/日区：自动 fallback，必须加 filter 限定地区
+  # 不加 filter 的话 fallback 会在 89 个节点里挑第一个健康的，可能选到香港/新加坡，名不副实
+  - name: 美区
+    type: url-test
+    use: [LX, mitce]
+    filter: "US-|美国|🇺🇸"
+    exclude-filter: "剩余|流量|到期"
+    url: <URL>
+    interval: 60
+    timeout: 3000
+    lazy: false
+    max-failed-times: 2
+    expected-status: 204
+    tolerance: 50
+  - name: 日区
+    type: url-test
+    use: [LX, mitce]
+    filter: "JP-|日本|🇯🇵"
+    exclude-filter: "剩余|流量|到期"
+    url: <URL>
+    interval: 60
+    timeout: 3000
+    lazy: false
+    max-failed-times: 2
+    expected-status: 204
+    tolerance: 50
+  # agy 专用：动态使用 LX，但只保留纯净度前六名对应的节点
+  # 不排序、不建快照，顺序跟随 LX 订阅
+  - name: Gemini Agent
+    type: select
+    use: [LX]
+    filter: "日本专线0[134]|日本高速0[123]"
+    exclude-filter: "CTCU"
+
+  # 香港节点组：只筛两个机场里的香港节点（filter 是正则，作用于 provider 节点名）
+  # 给对出口 IP 挑剔的站点用，香港这几个实测能过；其他站点仍走美区，互不干扰
+  - name: 香港节点
+    type: url-test
+    use: [LX]
+    filter: "香港|HK-"
+    exclude-filter: "剩余|流量|到期"
+    url: <URL>
+    interval: 60
+    timeout: 3000
+    lazy: false
+    max-failed-times: 2
+    expected-status: 204
+    tolerance: 50
+
+  # 镜像拉取与搜索专用：LX 节点 fallback
+  - name: 镜像与搜索
+    type: url-test
+    use: [LX, mitce]
+    filter: "日本|JP-|香港|HK-|新加坡|SG-"
+    exclude-filter: "剩余流量|套餐到期|流量|到期"
+    url: <URL>
+    interval: 60
+    timeout: 3000
+    lazy: false
+    max-failed-times: 2
+    expected-status: 204
+    tolerance: 50
+
+rule-providers:
+  adblock:
+    type: http
+    behavior: classical
+    format: text
+    url: <URL>
+    path: ./rules/adblock-mihomo.list
+    interval: 86400
+
+rules:
+  # ---- 容器内网互访必须先直连 ----
+  - GEOSITE,cn,DIRECT
+  # 兜底是 MATCH,美区，不先拦住的话，内核去拉 sub-store 订阅会被丢给代理节点，代理进不了 docker 内网（报 EOF）
+  - DOMAIN,sub-store,DIRECT
+  - DOMAIN,mihomo,REJECT
+  # 容器里经代理访问宿主服务（host.docker.internal:端口）必须直连，
+  # 否则会被 MATCH,美区 丢给境外节点，节点进不了宿主网络，直接超时
+  - DOMAIN,host.docker.internal,DIRECT
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  # Tailscale：<TAILNET-IP>/10 是 tailnet 网段（本机 <TAILNET-IP>），MagicDNS 域名也归这里
+  # 不拦住的话，容器里访问 ts.net 服务会被丢给代理节点，实测直接超时
+  - DOMAIN-SUFFIX,ts.net,DIRECT
+  - IP-CIDR,<TAILNET-IP>/10,DIRECT,no-resolve
+
+  # ---- QUIC/HTTP3 防御：拒绝 UDP/443，强制浏览器回退 HTTP/2 over TCP ----
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+
+  # ---- 拉镜像：走「镜像与搜索」组 ----
+  # 容器内 watchtower/diun 拉镜像会命中这些规则；宿主 OrbStack 自身的拉取不走这里
+  - DOMAIN-SUFFIX,ghcr.io,镜像与搜索
+  - DOMAIN-SUFFIX,docker.io,镜像与搜索
+  - DOMAIN-SUFFIX,gcr.io,镜像与搜索
+  - DOMAIN-SUFFIX,quay.io,镜像与搜索
+  - DOMAIN-SUFFIX,docker.com,镜像与搜索
+  - DOMAIN-SUFFIX,lscr.io,镜像与搜索
+  - DOMAIN-SUFFIX,codeberg.org,镜像与搜索
+  - DOMAIN-SUFFIX,mcr.microsoft.com,镜像与搜索
+
+  # ---- 国内模型：直连，绕出去只会更慢还可能触发风控 ----
+  - DOMAIN-SUFFIX,volces.com,DIRECT
+  - DOMAIN-SUFFIX,volcengine.com,DIRECT
+  - DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+  - DOMAIN-SUFFIX,deepseek.com,DIRECT
+  - DOMAIN-SUFFIX,moonshot.cn,DIRECT
+  - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
+  - DOMAIN-SUFFIX,siliconflow.cn,DIRECT
+  - DOMAIN-SUFFIX,siliconflow.com,DIRECT
+  - DOMAIN-SUFFIX,tencentcloudapi.com,DIRECT
+  - DOMAIN-SUFFIX,baidubce.com,DIRECT
+  # 国内 AI/办公网页入口（本机或手机浏览器直接访问，必须直连）
+  - DOMAIN-SUFFIX,doubao.com,DIRECT
+  - DOMAIN-SUFFIX,tongyi.aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,qwen.ai,DIRECT
+  - DOMAIN-SUFFIX,yiyan.baidu.com,DIRECT
+  - DOMAIN-SUFFIX,chatglm.cn,DIRECT
+  # 容器已加载 geosite 数据：兜住上面没逐条列举的国内站点（CDN、登录、地图等），
+  # 否则 MATCH,美区 会把它们绕到境外节点，实测慢 4 倍
+  # 广告拦截例外放行（须在 RULE-SET 之前）
+  - DOMAIN-SUFFIX,oaistatsig.com,美区
+  - DOMAIN,safebrowsing.urlsec.qq.com,DIRECT
+  - RULE-SET,adblock,REJECT
+
+  # ---- 开发资源：实测 github/npm 直连太慢（14s/6s），直接走日区；pypi 直连 1.3s 够快 ----
+  - DOMAIN-SUFFIX,github.com,日区
+  - DOMAIN-SUFFIX,githubusercontent.com,日区
+  - DOMAIN-SUFFIX,npmjs.org,日区
+  - DOMAIN-SUFFIX,pypi.org,DIRECT
+
+  # ---- 前端 CDN：jsdelivr 直连必挂（实测 0.2s 就断）→ 日区；unpkg 直连 0.9s 够快 → DIRECT ----
+  - DOMAIN-SUFFIX,jsdelivr.net,日区
+  - DOMAIN-SUFFIX,unpkg.com,DIRECT
+
+  # ---- 美区出口 ----
+  - DOMAIN-SUFFIX,openai.com,美区
+  - DOMAIN-SUFFIX,chatgpt.com,美区
+  - DOMAIN-SUFFIX,openai.azure.com,美区
+  - DOMAIN-SUFFIX,anthropic.com,香港节点
+  - DOMAIN-SUFFIX,claude.ai,香港节点
+  - DOMAIN-SUFFIX,x.ai,美区
+  - DOMAIN-SUFFIX,grok.com,美区
+  - DOMAIN-SUFFIX,perplexity.ai,美区
+  - DOMAIN-SUFFIX,poe.com,美区
+  - DOMAIN-SUFFIX,copilot.microsoft.com,美区
+  - DOMAIN-SUFFIX,openrouter.ai,美区
+  - DOMAIN-SUFFIX,groq.com,美区
+  - DOMAIN-SUFFIX,mistral.ai,美区
+  - DOMAIN-SUFFIX,together.ai,美区
+  - DOMAIN-SUFFIX,fireworks.ai,美区
+  - DOMAIN-SUFFIX,cohere.ai,美区
+  - DOMAIN-SUFFIX,huggingface.co,美区
+
+  # ---- 日区出口 ----
+  # 国内镜像/加速站：不在 GEOSITE,cn 名单里，不显式指定会被 MATCH 兜到美区
+  - DOMAIN-SUFFIX,hf-mirror.com,日区
+  - DOMAIN-SUFFIX,ghproxy.com,日区
+
+  # ---- 浏览器 Google 账号/Gemini 与 Agy 统一走同一日本出口 ----
+  # 覆盖登录、搜索、Gemini、AI Studio、头像和 YouTube，避免浏览器与 Agy 出现两个日本 IP
+  - DOMAIN-SUFFIX,google.com,Gemini Agent
+  - DOMAIN-SUFFIX,googleapis.com,Gemini Agent
+  - DOMAIN-SUFFIX,gstatic.com,Gemini Agent
+  - DOMAIN-SUFFIX,googleusercontent.com,Gemini Agent
+  - DOMAIN-SUFFIX,youtube.com,Gemini Agent
+  - DOMAIN-SUFFIX,ytimg.com,Gemini Agent
+  - DOMAIN-SUFFIX,ggpht.com,Gemini Agent
+  - DOMAIN-SUFFIX,googlevideo.com,Gemini Agent
+
+  # ---- 搜索引擎：SearXNG 的上游引擎走「镜像与搜索」组 ----
+  # 搜狗/百度这类国内引擎不在这里，由上面的 GEOSITE,cn 直连
+  - DOMAIN,cn.bing.com,DIRECT
+  - DOMAIN-SUFFIX,bing.com,镜像与搜索
+  - DOMAIN-SUFFIX,duckduckgo.com,镜像与搜索
+  - DOMAIN-SUFFIX,yahoo.com,镜像与搜索
+  - DOMAIN-SUFFIX,mojeek.com,镜像与搜索
+  - DOMAIN-SUFFIX,wikipedia.org,镜像与搜索
+  - DOMAIN-SUFFIX,wikidata.org,镜像与搜索
+
+  # ---- 兜底：其余全部走美区 ----
+  - MATCH,美区
+
+# ---------- 专用监听口：Antigravity CLI（agy）----------
+# 该口下所有流量强制走「Gemini Agent」，不受 rules 的域名匹配影响；
+# 宿主通过 127.0.0.1:7892 访问，只有 agy 用它，其他服务仍走 7890。
+listeners:
+  - name: "Gemini Agent"
+    type: mixed
+    port: 7892
+    proxy: Gemini Agent
