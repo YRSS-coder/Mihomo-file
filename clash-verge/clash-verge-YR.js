@@ -55,7 +55,6 @@ function main(config) {
     { name: "Safety", type: "fallback", url: "http://cp.cloudflare.com/generate_204", interval: 120, proxies: ["日区", "OT区", "美区"] },
   ];
   config["rule-providers"] = {
-    awavenue: { type: "http", behavior: "domain", format: "yaml", url: "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.yaml", path: "./ruleset/awavenue.yaml", interval: 86400 },
     adblock: { type: "http", behavior: "classical", format: "text", url: "https://cdn.jsdelivr.net/gh/YRSS-coder/Mihomo-file@main/rules/adblock-mihomo.list", path: "./ruleset/adblock-mihomo.list", interval: 86400 },
     china: { type: "http", behavior: "classical", format: "yaml", url: "https://cdn.jsdelivr.net/gh/YRSS-coder/Mihomo-file@main/rules/china-clash.yaml", path: "./ruleset/china.yaml", interval: 86400 },
   };
@@ -76,7 +75,6 @@ function main(config) {
     "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
     "DOMAIN,safebrowsing.urlsec.qq.com,DIRECT",
     "DOMAIN-SUFFIX,oaistatsig.com,AI区",
-    "RULE-SET,awavenue,REJECT",
     "RULE-SET,adblock,REJECT",
     "DOMAIN-SUFFIX,app-ads-services.com,REJECT",
     "DOMAIN-SUFFIX,googlevideo.com,Google Agent",
