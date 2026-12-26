@@ -57,7 +57,7 @@ function main(config) {
   config["rule-providers"] = {
     awavenue: { type: "http", behavior: "domain", format: "yaml", url: "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.yaml", path: "./ruleset/awavenue.yaml", interval: 86400 },
     adblock: { type: "http", behavior: "classical", format: "text", url: "https://cdn.jsdelivr.net/gh/YRSS-coder/Mihomo-file@main/rules/adblock-mihomo.list", path: "./ruleset/adblock-mihomo.list", interval: 86400 },
-    chinamax: { type: "http", behavior: "classical", format: "yaml", url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax.yaml", path: "./ruleset/chinamax.yaml", interval: 86400 },
+    china: { type: "http", behavior: "classical", format: "yaml", url: "https://cdn.jsdelivr.net/gh/YRSS-coder/Mihomo-file@main/rules/china-clash.yaml", path: "./ruleset/china.yaml", interval: 86400 },
   };
   config.rules = [
     "DOMAIN-SUFFIX,your-tailnet.ts.net,DIRECT",
@@ -690,7 +690,7 @@ function main(config) {
     "IP-CIDR6,fe80::/10,DIRECT,no-resolve",
     "DOMAIN-SUFFIX,cn,DIRECT",
     "DOMAIN-KEYWORD,-cn,DIRECT",
-    "RULE-SET,chinamax,DIRECT",
+    "RULE-SET,china,DIRECT",
     "GEOSITE,cn,DIRECT",
     "GEOIP,CN,DIRECT",
     "MATCH,Safety"
