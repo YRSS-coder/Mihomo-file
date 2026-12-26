@@ -5,7 +5,18 @@ reviewed before syncing — nothing auto-updates into this repo.
 
 ## 国内域名直连集
 
-`rules/china-clash.yaml` — China 国内域名直连集（blackmatrix7 China 托管版，classical yaml，约 3700 条），引用 `RULE-SET,china,DIRECT` 放在 MATCH 前。
+`rules/china-clash.yaml` — China 国内域名直连集（blackmatrix7 China 托管版，classical yaml，约 3700 条），引用 `RULE-SET,china,DIRECT` 放在 MATCH 前。provider 示例：
+
+```yaml
+rule-providers:
+  china:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://cdn.jsdelivr.net/gh/YRSS-coder/Mihomo-file@main/rules/china-clash.yaml
+    path: ./rules/china-clash.yaml
+    interval: 86400
+```
 
 ## 广告拦截规则集
 
