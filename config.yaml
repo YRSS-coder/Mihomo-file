@@ -147,6 +147,13 @@ rule-providers:
     url: <URL>
     path: ./rules/adblock-mihomo.list
     interval: 86400
+  chinamax:
+    type: http
+    behavior: classical
+    format: yaml
+    url: <URL>
+    path: ./rules/chinamax.yaml
+    interval: 86400
 
 rules:
   # ---- 容器内网互访必须先直连 ----
@@ -259,6 +266,7 @@ rules:
   - DOMAIN-SUFFIX,wikidata.org,镜像与搜索
 
   # ---- 兜底：其余全部走美区 ----
+  - RULE-SET,chinamax,DIRECT
   - MATCH,美区
 
 # ---------- 专用监听口：Antigravity CLI（agy）----------
