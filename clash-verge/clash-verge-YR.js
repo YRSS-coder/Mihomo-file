@@ -68,6 +68,8 @@ function main(config) {
     "DOMAIN-SUFFIX,bytednsdoc.com,DIRECT",
     "DOMAIN-SUFFIX,douyin.com,DIRECT",
     "DOMAIN-SUFFIX,amemv.com,DIRECT",
+    "DOMAIN-SUFFIX,byteimg.com,DIRECT",
+    "DOMAIN-SUFFIX,ibyteimg.com,DIRECT",
     "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
     "DOMAIN,safebrowsing.urlsec.qq.com,DIRECT",
     "DOMAIN-SUFFIX,oaistatsig.com,AI区",
