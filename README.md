@@ -3,9 +3,13 @@
 Mihomo / Clash Verge rule sets, audited and pinned. Upstream updates are
 reviewed before syncing — nothing auto-updates into this repo.
 
+## 国内域名直连集
+
+`rules/china-clash.yaml` — China 国内域名直连集（blackmatrix7 China 托管版，classical yaml，约 3700 条），引用 `RULE-SET,china,DIRECT` 放在 MATCH 前。
+
 ## 广告拦截规则集
 
-`rules/adblock-mihomo.list` — 2936 条（去重去冗余后）广告拦截规则（classical 格式，
+`rules/adblock-mihomo.list` — 约 3060 条（合并 AWAvenue 后）（去重去冗余后）广告拦截规则（classical 格式，
 每行不带策略），源自 Loon/Surge 合并规则集，过滤 mihomo 不支持的
 URL-REGEX / USER-AGENT 类型。
 
