@@ -121,7 +121,6 @@ function main(config) {
     "DOMAIN-KEYWORD,zjtoolbar,REJECT",
     "DOMAIN-SUFFIX,126.com,DIRECT",
     "DOMAIN-SUFFIX,126.net,DIRECT",
-    "DOMAIN-SUFFIX,shihuocdn.cn,DIRECT",
     "DOMAIN-SUFFIX,127.net,DIRECT",
     "DOMAIN-SUFFIX,163.com,DIRECT",
     "DOMAIN-SUFFIX,360buyimg.com,DIRECT",
