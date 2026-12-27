@@ -108,7 +108,7 @@ proxy-groups:
     type: select
     use: [LX]
     filter: "日本专线0[134]|日本高速0[123]"
-    exclude-filter: "CTCU"
+    exclude-filter: '\|CTCU\|'
 
   # 香港节点组：只筛两个机场里的香港节点（filter 是正则，作用于 provider 节点名）
   # 给对出口 IP 挑剔的站点用，香港这几个实测能过；其他站点仍走美区，互不干扰
@@ -147,12 +147,12 @@ rule-providers:
     url: <URL>
     path: ./rules/adblock-mihomo.list
     interval: 86400
-  chinamax:
+  china:
     type: http
     behavior: classical
     format: yaml
     url: <URL>
-    path: ./rules/chinamax.yaml
+    path: ./rules/china.yaml
     interval: 86400
 
 rules:
@@ -167,10 +167,10 @@ rules:
   - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-  # Tailscale：<TAILNET-IP>/10 是 tailnet 网段（本机 <TAILNET-IP>），MagicDNS 域名也归这里
+  # Tailscale：100.64/10 是 tailnet 网段，MagicDNS 域名也归这里
   # 不拦住的话，容器里访问 ts.net 服务会被丢给代理节点，实测直接超时
   - DOMAIN-SUFFIX,ts.net,DIRECT
-  - IP-CIDR,<TAILNET-IP>/10,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
 
   # ---- QUIC/HTTP3 防御：拒绝 UDP/443，强制浏览器回退 HTTP/2 over TCP ----
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
@@ -266,7 +266,7 @@ rules:
   - DOMAIN-SUFFIX,wikidata.org,镜像与搜索
 
   # ---- 兜底：其余全部走美区 ----
-  - RULE-SET,chinamax,DIRECT
+  - RULE-SET,china,DIRECT
   - MATCH,美区
 
 # ---------- 专用监听口：Antigravity CLI（agy）----------
