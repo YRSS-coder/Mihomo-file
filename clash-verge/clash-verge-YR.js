@@ -41,7 +41,6 @@ function main(config) {
       "geosite:cn,private": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
     },
   };
-  config.tun = Object.assign({}, config.tun, { stack: "mixed", "auto-route": true, "auto-detect-interface": true, "strict-route": true, "dns-hijack": ["any:53"] });
   const otNames = (config.proxies || []).map((x) => x.name).filter((n) => !US_RE.test(n) && !JP_RE.test(n) && !INFO_RE.test(n));
   config["proxy-groups"] = [
     regionGroup("美区", US_RE, config),
