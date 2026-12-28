@@ -83,7 +83,7 @@ function main(config) {
     "DOMAIN,developer.apple.com,Proxy",
     "DOMAIN,testflight.apple.com,Proxy",
     "DOMAIN-SUFFIX,apple-dns.net,Proxy",
-    "DOMAIN-SUFFIX,apps.apple.com,Proxy",
+    "DOMAIN-SUFFIX,apps.apple.com,DIRECT",
     "DOMAIN-SUFFIX,blobstore.apple.com,Proxy",
     "DOMAIN-SUFFIX,aaplimg.com,DIRECT",
     "DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT",
