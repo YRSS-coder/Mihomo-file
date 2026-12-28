@@ -17,7 +17,7 @@ function pickGoogleAgent(config) {
   const names = (config.proxies || []).map((x) => x.name);
   const picked = [];
   for (const w of wanted) {
-    const hit = names.find((n) => n.includes(w));
+    const hit = names.find((n) => n.includes(w) && !n.includes("0.5x"));
     if (hit && !picked.includes(hit)) picked.push(hit);
   }
   if (picked.length) return picked;
