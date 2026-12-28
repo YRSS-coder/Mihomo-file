@@ -26,6 +26,7 @@ function pickGoogleAgent(config) {
 }
 
 function main(config) {
+  config.tun = Object.assign({}, config.tun, { stack: "mixed", "auto-route": true, "auto-detect-interface": true, "strict-route": true, "dns-hijack": ["any:53"] });
   config.dns = {
     enable: true,
     listen: "127.0.0.1:1053",
