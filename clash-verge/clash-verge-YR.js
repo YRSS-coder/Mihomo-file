@@ -306,6 +306,7 @@ function main(config) {
     "DOMAIN-SUFFIX,character.ai,AI区",
     "DOMAIN-SUFFIX,characterai.io,AI区",
     "DOMAIN-SUFFIX,meta.ai,AI区",
+    "DOMAIN-SUFFIX,metaaivm.com,AI区",
     "DOMAIN-SUFFIX,muse.ai,AI区",
     "DOMAIN-SUFFIX,metaaiusercontent.com,AI区",
     "DOMAIN-SUFFIX,stability.ai,AI区",
